@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: string;
+  alt: string;
+  sizes?: string;
+  widths?: number[];
+  position?: string;
+  class?: string;
+  eager?: boolean;
+  [key: `data-${string}`]: string | undefined;
+}
+
+const {
+  src,
+  alt,
+  sizes = '100vw',
+  widths = [480, 800, 1200, 1600, 2200],
+  position = '50% 50%',
+  class: className = '',
+  eager = false,
+  ...rest
+} = Astro.props;
+
+const images = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/images/*.{jpg,jpeg,png,webp,avif}',
+  { eager: true },
+);
+const entry = images[`../assets/images/${src}`];
+if (!entry) throw new Error(`Imagen no encontrada: src/assets/images/${src}`);
+const meta = entry.default;
+const usable = widths.filter((w) => w <= meta.width);
+---
+
+<Image
+  src={meta}
+  alt={alt}
+  widths={usable.length ? usable : [meta.width]}
+  sizes={sizes}
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={eager ? 'high' : undefined}
+  class:list={['media-img', className]}
+  style={`object-position: ${position};`}
+  {...rest}
+/>

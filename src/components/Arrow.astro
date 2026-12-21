@@ -1,0 +1,10 @@
+---
+interface Props {
+  dir?: 'right' | 'diag' | 'up';
+}
+
+const { dir = 'diag' } = Astro.props;
+const glyph = dir === 'right' ? '→' : dir === 'up' ? '↑' : '↗';
+---
+
+<span class:list={['arrow', dir === 'right' && 'arrow--right']} aria-hidden="true"><span>{glyph}</span></span>

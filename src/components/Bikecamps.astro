@@ -1,5 +1,7 @@
 ---
-import Placeholder from './Placeholder.astro';
+import Media from './Media.astro';
+import SectionHead from './SectionHead.astro';
+import Arrow from './Arrow.astro';
 import { whatsappUrl, type Content } from '../i18n/utils';
 
 interface Props {
@@ -8,46 +10,49 @@ interface Props {
 }
 
 const { bikecamps, whatsappNumber } = Astro.props;
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
-<section id="bikecamps" class="bg-ink py-20 md:py-24">
+<section id="bikecamps" class="section theme-forest">
   <div class="container-x">
-    <div class="mb-14 max-w-2xl">
-      <p class="eyebrow mb-3">{bikecamps.eyebrow}</p>
-      <h2 class="section-title mb-4 text-white">{bikecamps.title}</h2>
-      <p class="text-[15px] text-white/70">{bikecamps.intro}</p>
-    </div>
+    <SectionHead num="03" label={bikecamps.eyebrow} />
 
-    <div class="grid gap-8 md:grid-cols-2">
+    <h2 class="mb-[clamp(3rem,6vw,5.5rem)] max-w-[14ch] t-display t-h1" data-reveal="words">
+      {bikecamps.title}<sup class="count-sup">({pad(bikecamps.items.length)})</sup>
+    </h2>
+
+    <div class="cards">
       {
-        bikecamps.items.map((item) => (
-          <article class="overflow-hidden rounded-2xl border border-surface-dark bg-surface-dark">
-            <Placeholder
-              width={item.image.width}
-              height={item.image.height}
-              alt={item.image.alt}
-              src={item.image.src}
-              dark
-            />
-            <div class="p-8">
-              <p class="mb-2.5 font-display text-xs uppercase tracking-[0.15em] text-accent">
-                {item.meta}
-              </p>
-              <h3 class="mb-3 text-2xl uppercase text-white md:text-[28px]">{item.title}</h3>
-              <p class="mb-6 text-[15px] leading-relaxed text-white/70">{item.description}</p>
-              <a
-                href={whatsappUrl(
-                  whatsappNumber,
-                  `Hola! me gustaría saber más el bikecamp ${item.title}`,
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-primary"
-              >
-                {item.cta}
-              </a>
+        bikecamps.items.map((item, i) => (
+          <a
+            class="card card--tall"
+            href={whatsappUrl(whatsappNumber, `Hola! me gustaría saber más del bikecamp ${item.title}`)}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${item.title}. ${bikecamps.cta}`}
+          >
+            <div class="frame" data-reveal="clip" style={`--d:${i * 2}`}>
+              <Media
+                src={item.image.src}
+                alt={item.image.alt}
+                position={item.image.position}
+                sizes="(min-width: 768px) 48vw, 100vw"
+                data-parallax="0.06"
+              />
             </div>
-          </article>
+            <div class="card__body" data-reveal style={`--d:${i * 2 + 1}`}>
+              <span class="card__num">({pad(i + 1)})</span>
+              <div class="card__head">
+                <span class="t-narrow text-[0.78rem] opacity-80">{item.meta}</span>
+                <h3 class="card__title t-display">{item.title}</h3>
+              </div>
+              <span class="card__arrow circle-arrow">
+                <Arrow />
+              </span>
+              <p class="card__desc">{item.description}</p>
+              <span class="mt-4 justify-self-start chip">{item.tag}</span>
+            </div>
+          </a>
         ))
       }
     </div>

@@ -1,0 +1,30 @@
+---
+import Media from './Media.astro';
+import type { Content } from '../i18n/utils';
+
+interface Props {
+  gallery: Content['bikecamps']['gallery'];
+}
+
+const { gallery } = Astro.props;
+---
+
+<section class="hscroll theme-dark" data-hscroll aria-label={gallery.words}>
+  <div class="hscroll__sticky">
+    <p class="hscroll__words t-display" aria-hidden="true" data-hscroll-words>
+      {gallery.words}<span class="diamond"></span>{gallery.words}<span class="diamond"></span>{gallery.words}
+    </p>
+    <ul class="hscroll__track" data-hscroll-track>
+      {
+        gallery.items.map((item) => (
+          <li class:list={['hscroll__item', item.shape === 'portrait' && 'hscroll__item--portrait']}>
+            <div class="frame">
+              <Media src={item.image.src} alt={item.image.alt} sizes="(min-width: 768px) 32vw, 76vw" widths={[480, 800, 1200]} />
+            </div>
+            <span class="chip">{item.caption}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

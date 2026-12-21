@@ -2,26 +2,43 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Showcase from '../components/Showcase.astro';
+import Quote from '../components/Quote.astro';
 import Classes from '../components/Classes.astro';
 import Bikecamps from '../components/Bikecamps.astro';
-import About from '../components/About.astro';
+import Gallery from '../components/Gallery.astro';
+import Community from '../components/Community.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
 import WhatsappFab from '../components/WhatsappFab.astro';
 import { getContent, defaultLocale } from '../i18n/utils';
 
 const t = getContent(defaultLocale);
+const wa = t.whatsapp;
 ---
 
 <BaseLayout title={t.meta.title} description={t.meta.description} lang={defaultLocale}>
   <Header nav={t.nav} />
   <main>
     <Hero hero={t.hero} />
-    <Classes classes={t.classes} whatsappNumber={t.whatsapp.number} />
-    <Bikecamps bikecamps={t.bikecamps} whatsappNumber={t.whatsapp.number} />
-    <About about={t.about} />
-    <Contact contact={t.contact} />
+    <div id="contenido" class="over-hero">
+      <About about={t.about} />
+      <Showcase showcase={t.showcase} />
+      <Quote quote={t.quote} />
+      <Classes classes={t.classes} whatsappNumber={wa.number} />
+      <Bikecamps bikecamps={t.bikecamps} whatsappNumber={wa.number} />
+      <Gallery gallery={t.bikecamps.gallery} />
+      <Community community={t.community} bikecamps={t.bikecamps} whatsappNumber={wa.number} />
+      <Contact contact={t.contact} whatsappNumber={wa.number} whatsappMessage={wa.floatingMessage} />
+    </div>
   </main>
-  <Footer footer={t.footer} />
-  <WhatsappFab number={t.whatsapp.number} message={t.whatsapp.floatingMessage} />
+  <Footer
+    footer={t.footer}
+    nav={t.nav}
+    channels={t.contact.channels}
+    whatsappNumber={wa.number}
+    whatsappMessage={wa.floatingMessage}
+  />
+  <WhatsappFab number={wa.number} message={wa.floatingMessage} />
 </BaseLayout>

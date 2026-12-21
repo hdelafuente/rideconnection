@@ -1,5 +1,7 @@
 ---
-import Placeholder from './Placeholder.astro';
+import Media from './Media.astro';
+import SectionHead from './SectionHead.astro';
+import Arrow from './Arrow.astro';
 import { whatsappUrl, type Content } from '../i18n/utils';
 
 interface Props {
@@ -8,44 +10,53 @@ interface Props {
 }
 
 const { classes, whatsappNumber } = Astro.props;
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
-<section id="clases" class="bg-cream py-20 md:py-24">
+<section id="clases" class="section theme-dark">
   <div class="container-x">
-    <div class="mx-auto mb-14 max-w-2xl text-center">
-      <p class="eyebrow mb-3">{classes.eyebrow}</p>
-      <h2 class="section-title mb-4">{classes.title}</h2>
-      <p class="text-muted">{classes.intro}</p>
+    <SectionHead num="02" label={classes.eyebrow} />
+
+    <div class="head-split">
+      <h2 class="t-display t-mega" data-reveal="words">
+        {classes.title}<sup class="count-sup">({pad(classes.items.length)})</sup>
+      </h2>
+      <p class="t-muted t-body-l" data-reveal style="--d:2">
+        {classes.intro}
+      </p>
     </div>
 
-    <div class="flex flex-wrap justify-center gap-7">
+    <div class="cards">
       {
-        classes.items.map((item) => (
-          <article class="w-full overflow-hidden rounded-xl border border-line bg-white sm:w-[340px]">
-            <Placeholder
-              width={item.image.width}
-              height={item.image.height}
-              alt={item.image.alt}
-              src={item.image.src}
-              imgClass={item.image.imgClass}
-            />
-            <div class="p-6">
-              <h3 class="mb-2 text-2xl uppercase">{item.title}</h3>
-              <p class="mb-4 text-[15px] text-muted">{item.description}</p>
-              <p class="mb-4 font-display text-xl font-bold text-ink">{item.price}</p>
-              <a
-                href={whatsappUrl(
-                  whatsappNumber,
-                  `Hola! me gustaría saber más de la clase ${item.whatsappName}`,
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="font-display text-sm font-semibold uppercase tracking-wide text-accent hover:text-accent-hover"
-              >
-                {item.cta} →
-              </a>
+        classes.items.map((item, i) => (
+          <a
+            class="card"
+            href={whatsappUrl(whatsappNumber, `Hola! me gustaría saber más de la clase ${item.whatsappName}`)}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${item.title}, ${item.price}. ${item.cta}`}
+          >
+            <div class="frame frame--bw" data-reveal="clip" style={`--d:${i * 2}`}>
+              <Media
+                src={item.image.src}
+                alt={item.image.alt}
+                position={item.image.position}
+                sizes="(min-width: 768px) 48vw, 100vw"
+              />
             </div>
-          </article>
+            <div class="card__body" data-reveal style={`--d:${i * 2 + 1}`}>
+              <span class="card__num">({pad(i + 1)})</span>
+              <div class="card__head">
+                <span class="chip">{item.tag}</span>
+                <h3 class="card__title t-display">{item.title}</h3>
+              </div>
+              <span class="card__arrow circle-arrow">
+                <Arrow />
+              </span>
+              <p class="card__desc">{item.description}</p>
+              <p class="card__price t-display">{item.price}</p>
+            </div>
+          </a>
         ))
       }
     </div>

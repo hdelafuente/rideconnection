@@ -1,5 +1,7 @@
 ---
-import Placeholder from './Placeholder.astro';
+import Media from './Media.astro';
+import SectionHead from './SectionHead.astro';
+import Arrow from './Arrow.astro';
 import type { Content } from '../i18n/utils';
 
 interface Props {
@@ -9,36 +11,52 @@ interface Props {
 const { about } = Astro.props;
 ---
 
-<section id="nosotros" class="bg-cream py-20 md:py-24">
+<section id="nosotros" class="section theme-light">
   <div class="container-x">
-    <div class="mb-16 grid items-center gap-14 md:grid-cols-2">
-      <Placeholder
-        width={about.image.width}
-        height={about.image.height}
-        alt={about.image.alt}
-        src={about.image.src}
-        rounded
-      />
-      <div>
-        <p class="eyebrow mb-3">{about.eyebrow}</p>
-        <h2 class="section-title mb-5">{about.title}</h2>
-        {about.paragraphs.map((p) => <p class="mb-4 text-[15px] text-muted">{p}</p>)}
-      </div>
-    </div>
+    <SectionHead num="01" label={about.eyebrow} aside={about.aside} />
 
-    <div class="grid grid-cols-1 gap-6 sm:grid-cols-3">
-      {
-        about.stats.map((stat) => (
-          <div class="rounded-xl border border-line bg-white p-7 text-center">
-            <div class="font-display text-4xl font-bold text-accent md:text-[46px]">
-              {stat.value}
-            </div>
-            <div class="mt-1.5 font-display text-[13px] uppercase tracking-wide text-muted">
-              {stat.label}
-            </div>
-          </div>
-        ))
-      }
+    <p class="manifesto t-lead" data-scrub>{about.manifesto}</p>
+
+    <div class="about-grid">
+      <div class="about-grid__media">
+        <div class="frame" style="aspect-ratio: 4 / 5;" data-reveal="clip">
+          <Media
+            src={about.image.src}
+            alt={about.image.alt}
+            sizes="(min-width: 900px) 45vw, 100vw"
+            data-parallax="0.08"
+          />
+        </div>
+      </div>
+
+      <div>
+        <h2 class="t-display t-h2" data-reveal="words">{about.title}</h2>
+        <div class="mt-8 grid max-w-[46ch] gap-4 t-body-l t-muted">
+          {about.paragraphs.map((p, i) => <p data-reveal style={`--d:${i + 1}`}>{p}</p>)}
+        </div>
+
+        <div class="duo">
+          {
+            about.duo.map((item, i) => (
+              <figure class="duo__item" data-reveal style={`--d:${i}`}>
+                <div class="frame frame--bw">
+                  <Media src={item.image.src} alt={item.image.alt} sizes="(min-width: 900px) 25vw, 50vw" />
+                </div>
+                <figcaption class="duo__meta">
+                  <span class="chip">{item.label}</span>
+                </figcaption>
+              </figure>
+            ))
+          }
+        </div>
+
+        <div class="mt-10 border-t pt-8" style="border-color: var(--line);" data-reveal>
+          <a href="#clases" class="btn btn--ghost">
+            {about.cta}
+            <Arrow dir="right" />
+          </a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
