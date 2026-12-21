@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Ride MTB — Experiencias, clases y bikecamps de mountain bike",
-    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Experiencias, clases y bikecamps enfocados en mountain bike."
+    "title": "Ride Connection — Escuela de mountain bike: clases y bikecamps en Chile",
+    "description": "Escuela de mountain bike en Chile. Clases grupales e individuales y bikecamps para conectar con la bicicleta, la naturaleza y contigo."
   },
   "whatsapp": {
     "number": "56987013743",
@@ -9,104 +9,332 @@
   },
   "nav": {
     "brand": "RIDECONNECTION",
-    "cta": "Contacto",
+    "cta": "Inscríbete",
+    "menu": "Menú",
+    "close": "Cerrar",
+    "skip": "Saltar al contenido",
     "links": [
-      { "id": "inicio", "label": "Inicio" },
-      { "id": "clases", "label": "Clases" },
-      { "id": "bikecamps", "label": "Bikecamps" },
-      { "id": "nosotros", "label": "Nosotros" },
-      { "id": "contacto", "label": "Contacto" }
-    ]
-  },
-  "hero": {
-    "eyebrow": "Experiencias · Clases · Bikecamps",
-    "title": "MTB con técnica y desarrollo personal",
-    "subtitle": "Somos una escuela que busca conectar a las parsonas con la bicicleta, la naturaleza y consigo.",
-    "ctaPrimary": "Inscribete ahora",
-    "ctaSecondary": "Ver experiencias",
-    "image": { "src": "hero.jpg", "width": 1440, "height": 620, "alt": "Rider descendiendo por terreno rocoso con la ciudad al fondo" }
-  },
-  "classes": {
-    "eyebrow": "Clases",
-    "title": "Aprende a rodar mejor",
-    "intro": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.",
-    "items": [
       {
-        "title": "Clase grupal",
-        "description": "1 vez por semana los domingos (max. 5 personas por grupo)",
-        "price": "$99.990",
-        "cta": "Ver clase",
-        "whatsappName": "grupal",
-        "image": { "src": "clase-grupal.jpg", "width": 420, "height": 200, "alt": "Grupo rodando por un camino de montaña", "imgClass": "object-bottom" }
+        "id": "inicio",
+        "label": "Inicio"
       },
       {
-        "title": "Individual",
-        "description": "1 ver por semana, día a coordinar según disponibilidad",
-        "price": "$179.990",
-        "cta": "Ver clase",
-        "whatsappName": "individual",
-        "image": { "src": "clase-individual.jpg", "width": 420, "height": 200, "alt": "Dos riders avanzando por un sendero de montaña", "imgClass": "object-center" }
+        "id": "nosotros",
+        "label": "Nosotros"
+      },
+      {
+        "id": "clases",
+        "label": "Clases"
+      },
+      {
+        "id": "bikecamps",
+        "label": "Bikecamps"
+      },
+      {
+        "id": "comunidad",
+        "label": "Comunidad"
+      },
+      {
+        "id": "contacto",
+        "label": "Contacto"
       }
     ]
   },
-  "bikecamps": {
-    "eyebrow": "Bikecamps",
-    "title": "Vive el mtb en distintos lugares de Chile",
-    "intro": "",
-    "items": [
+  "hero": {
+    "title": "Ride Connection: escuela de mountain bike con técnica y desarrollo personal",
+    "wordmark": [
+      "Ride",
+      "Connection"
+    ],
+    "chips": [
+      "Chile",
+      "Escuela de MTB"
+    ],
+    "ctaPrimary": "Inscríbete ahora",
+    "ctaSecondary": "Ver experiencias",
+    "panels": [
       {
-        "meta": "Chile · Enero 2026",
-        "title": "Chillan",
-        "description": "1 día de enduro y 3 día bikepark en el valle las Trancas, Región del Ñuble",
-        "cta": "Ver bikecamp",
-        "image": { "src": "bikecamp-chillan.jpg", "width": 640, "height": 300, "alt": "Grupo de riders junto a las fumarolas del volcán en Chillán" }
+        "label": "Clases",
+        "caption": "Grupales · Individuales",
+        "image": {
+          "src": "hero.jpg",
+          "alt": "Rider descendiendo por terreno rocoso con la ciudad al fondo",
+          "position": "60% 40%"
+        }
       },
       {
-        "meta": "Bike & Dive . Octubre 2026",
-        "title": "Camp de buceo y mtb",
-        "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.",
-        "cta": "Ver bikecamp",
-        "image": { "src": "bikecamp-bikedive.jpg", "width": 640, "height": 300, "alt": "Bicicleta frente a un lago, vista panorámica" }
+        "label": "Bikecamps",
+        "caption": "Chillán · Bike & Dive",
+        "image": {
+          "src": "bikecamp-chillan.jpg",
+          "alt": "Grupo de riders junto a las fumarolas del volcán en Chillán",
+          "position": "50% 50%"
+        }
+      },
+      {
+        "label": "Comunidad",
+        "caption": "Técnica · Naturaleza",
+        "image": {
+          "src": "nosotros.jpg",
+          "alt": "Grupo de riders al atardecer con un instructor",
+          "position": "50% 60%"
+        }
       }
     ]
   },
   "about": {
     "eyebrow": "Nosotros",
+    "aside": "Ride Connection",
+    "manifesto": "Somos una escuela que busca conectar a las personas con la bicicleta, la naturaleza y consigo mismas.",
     "title": "Amor por la montaña",
     "paragraphs": [
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.",
       "Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure."
     ],
-    "image": { "src": "nosotros.jpg", "width": 620, "height": 420, "alt": "Grupo de riders al atardecer con un instructor" },
-    "stats": [
-      { "value": "10", "label": "Años de experiencia" },
-      { "value": "+100", "label": "Riders contentos" },
-      { "value": "5", "label": "Años realizando bikecamps" }
+    "image": {
+      "src": "nosotros.jpg",
+      "alt": "Grupo de riders al atardecer con un instructor"
+    },
+    "duo": [
+      {
+        "label": "La bici",
+        "image": {
+          "src": "clase-individual.jpg",
+          "alt": "Dos riders avanzando por un sendero de montaña"
+        }
+      },
+      {
+        "label": "La naturaleza",
+        "image": {
+          "src": "condor-andes.jpg",
+          "alt": "Cóndor volando frente a la cordillera de los Andes"
+        }
+      }
+    ],
+    "cta": "Ver clases"
+  },
+  "showcase": {
+    "caption": "Cordillera de los Andes",
+    "images": [
+      {
+        "src": "condor-andes.jpg",
+        "alt": "Cóndor volando frente a la cordillera nevada",
+        "position": "50% 70%"
+      },
+      {
+        "src": "bikecamp-bikedive.jpg",
+        "alt": "Bicicleta frente a un lago, vista panorámica",
+        "position": "50% 60%"
+      },
+      {
+        "src": "lodge-roble-viejo.jpg",
+        "alt": "Lodge Roble Viejo rodeado de bosque",
+        "position": "50% 50%"
+      }
     ]
+  },
+  "quote": {
+    "text": "MTB con técnica y desarrollo personal.",
+    "author": "Ride Connection",
+    "ribbon": [
+      "Clases",
+      "Bikecamps",
+      "Técnica",
+      "Naturaleza",
+      "Comunidad",
+      "Chile"
+    ]
+  },
+  "classes": {
+    "eyebrow": "Clases",
+    "title": "Clases",
+    "intro": "Aprende a rodar mejor: técnica, confianza y seguridad en grupos reducidos o con un instructor solo para ti.",
+    "items": [
+      {
+        "tag": "Grupal",
+        "title": "Clase grupal",
+        "description": "1 vez por semana, los domingos (máx. 5 personas por grupo).",
+        "price": "$99.990",
+        "cta": "Consultar por WhatsApp",
+        "whatsappName": "grupal",
+        "image": {
+          "src": "clase-grupal.jpg",
+          "alt": "Grupo rodando por un camino de montaña",
+          "position": "50% 70%"
+        }
+      },
+      {
+        "tag": "1 a 1",
+        "title": "Individual",
+        "description": "1 vez por semana, día a coordinar según disponibilidad.",
+        "price": "$179.990",
+        "cta": "Consultar por WhatsApp",
+        "whatsappName": "individual",
+        "image": {
+          "src": "clase-individual.jpg",
+          "alt": "Dos riders avanzando por un sendero de montaña",
+          "position": "50% 50%"
+        }
+      }
+    ]
+  },
+  "bikecamps": {
+    "eyebrow": "Bikecamps",
+    "title": "Vive el MTB en distintos lugares de Chile",
+    "cta": "Consultar por WhatsApp",
+    "items": [
+      {
+        "meta": "Chile · Enero 2026",
+        "tag": "Enduro + bikepark",
+        "title": "Chillán",
+        "description": "1 día de enduro y 3 días de bikepark en el valle Las Trancas, Región de Ñuble.",
+        "image": {
+          "src": "bikecamp-chillan.jpg",
+          "alt": "Grupo de riders junto a las fumarolas del volcán en Chillán",
+          "position": "50% 50%"
+        }
+      },
+      {
+        "meta": "Bike & Dive · Octubre 2026",
+        "tag": "Buceo + MTB",
+        "title": "Camp de buceo y MTB",
+        "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.",
+        "image": {
+          "src": "bikecamp-bikedive.jpg",
+          "alt": "Bicicleta frente a un lago, vista panorámica",
+          "position": "50% 65%"
+        }
+      }
+    ],
+    "gallery": {
+      "words": "Bikecamps",
+      "items": [
+        {
+          "caption": "Chillán, Ñuble",
+          "image": {
+            "src": "bikecamp-chillan.jpg",
+            "alt": "Riders junto a las fumarolas en Chillán"
+          },
+          "shape": "landscape"
+        },
+        {
+          "caption": "Lodge Roble Viejo",
+          "image": {
+            "src": "lodge-roble-viejo.jpg",
+            "alt": "Lodge Roble Viejo rodeado de bosque"
+          },
+          "shape": "landscape"
+        },
+        {
+          "caption": "Bikeday Las Palmas",
+          "image": {
+            "src": "bikeday-las-palmas.jpg",
+            "alt": "Riders compartiendo en una mesa al aire libre"
+          },
+          "shape": "portrait"
+        },
+        {
+          "caption": "Después de rodar",
+          "image": {
+            "src": "camp-lifestyle.jpg",
+            "alt": "Cooler con cervezas frías después de rodar"
+          },
+          "shape": "portrait"
+        },
+        {
+          "caption": "Bike & Dive",
+          "image": {
+            "src": "bikecamp-bikedive.jpg",
+            "alt": "Bicicleta frente a un lago"
+          },
+          "shape": "portrait"
+        },
+        {
+          "caption": "Clases para niños",
+          "image": {
+            "src": "kids.jpg",
+            "alt": "Niños aprendiendo a andar en bicicleta con un instructor"
+          },
+          "shape": "landscape"
+        }
+      ]
+    }
+  },
+  "community": {
+    "eyebrow": "Comunidad",
+    "title": "Nuestros números",
+    "intro": "Una comunidad que crece en cada clase, cada salida y cada bikecamp.",
+    "image": {
+      "src": "clase-grupal.jpg",
+      "alt": "Grupo de riders rodando por un camino de montaña"
+    },
+    "stats": [
+      {
+        "value": 10,
+        "prefix": "",
+        "suffix": "",
+        "label": "Años de experiencia"
+      },
+      {
+        "value": 100,
+        "prefix": "+",
+        "suffix": "",
+        "label": "Riders contentos"
+      },
+      {
+        "value": 5,
+        "prefix": "",
+        "suffix": "",
+        "label": "Años realizando bikecamps"
+      }
+    ],
+    "upcoming": {
+      "label": "Próximos bikecamps",
+      "note": "Cupos limitados. Escríbenos para reservar.",
+      "cta": "Reservar cupo",
+      "message": "Hola! me gustaría reservar un cupo en un bikecamp"
+    }
   },
   "contact": {
     "eyebrow": "Contacto",
     "title": "Hablemos",
-    "intro": "Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor.",
+    "intro": "Escríbenos para coordinar una clase, reservar un bikecamp o resolver cualquier duda.",
     "form": {
       "name": "Nombre",
       "email": "Email",
       "message": "Mensaje",
-      "submit": "Enviar mensaje"
+      "submit": "Enviar mensaje",
+      "subject": "Contacto desde el sitio web"
     },
-    "infoTitle": "Datos de contacto",
-    "email": "rideconnectionmtb@gmail.com",
-    "phone": "+56 9 8701 3743",
-    "instagram": "@rideconnection_mtb",
-    "map": { "width": 380, "height": 150, "alt": "Mapa de ubicación" }
+    "channels": [
+      {
+        "label": "WhatsApp",
+        "value": "+56 9 8701 3743",
+        "kind": "whatsapp"
+      },
+      {
+        "label": "Email",
+        "value": "rideconnectionmtb@gmail.com",
+        "kind": "email"
+      },
+      {
+        "label": "Teléfono",
+        "value": "+56 9 8701 3743",
+        "kind": "phone"
+      },
+      {
+        "label": "Instagram",
+        "value": "@rideconnection_mtb",
+        "kind": "instagram"
+      }
+    ]
   },
   "footer": {
     "brand": "RIDECONNECTION",
-    "tagline": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-    "columns": [
-      ["Inicio", "Clases", "Bikecamps"],
-      ["Nosotros", "Contacto"]
-    ],
+    "tagline": "Escuela de mountain bike. Clases y bikecamps en Chile.",
+    "cta": "¿Rodamos juntos?",
+    "ctaButton": "Escríbenos",
+    "backToTop": "Volver arriba",
     "copyright": "© 2026 Ride Connection. Todos los derechos reservados."
   }
 }

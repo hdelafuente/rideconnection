@@ -1,0 +1,26 @@
+---
+import Media from './Media.astro';
+import type { Content } from '../i18n/utils';
+
+interface Props {
+  showcase: Content['showcase'];
+}
+
+const { showcase } = Astro.props;
+---
+
+<section class="showcase" data-showcase aria-label={showcase.caption}>
+  {
+    showcase.images.map((image, i) => (
+      <div class:list={['showcase__slide', i === 0 && 'is-current']} data-slide>
+        <Media src={image.src} alt={image.alt} position={image.position} sizes="100vw" />
+      </div>
+    ))
+  }
+  <div class="showcase__ui container-x">
+    <span class="chip chip--glass">{showcase.caption}</span>
+    <div class="showcase__dots" aria-hidden="true">
+      {showcase.images.map((_, i) => <span class:list={[i === 0 && 'is-current']} />)}
+    </div>
+  </div>
+</section>

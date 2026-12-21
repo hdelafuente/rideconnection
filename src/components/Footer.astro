@@ -1,44 +1,70 @@
 ---
 import BrandLogo from './BrandLogo.astro';
-import type { Content } from '../i18n/utils';
+import Arrow from './Arrow.astro';
+import { whatsappUrl, type Content } from '../i18n/utils';
 
 interface Props {
   footer: Content['footer'];
+  nav: Content['nav'];
+  channels: Content['contact']['channels'];
+  whatsappNumber: string;
+  whatsappMessage: string;
 }
 
-const { footer } = Astro.props;
+const { footer, nav, channels, whatsappNumber, whatsappMessage } = Astro.props;
+const instagram = channels.find((c) => c.kind === 'instagram')?.value ?? '';
+const email = channels.find((c) => c.kind === 'email')?.value ?? '';
 ---
 
-<footer class="bg-ink pb-9 pt-14">
+<footer class="theme-dark relative z-[1] overflow-hidden pt-[var(--section-y)]">
   <div class="container-x">
-    <div
-      class="flex flex-wrap items-start justify-between gap-8 border-b border-surface-dark pb-8"
-    >
-      <div class="max-w-xs">
-        <div class="mb-3.5 flex items-center gap-2.5">
-          <BrandLogo size={28} />
-          <span class="font-display text-lg font-bold uppercase tracking-[0.15em] text-white">
-            {footer.brand}
-          </span>
-        </div>
-        <p class="text-sm leading-relaxed text-white/50">{footer.tagline}</p>
-      </div>
-
-      <div class="flex gap-16">
-        {
-          footer.columns.map((column) => (
-            <ul class="flex flex-col gap-3">
-              {column.map((label) => (
-                <li>
-                  <span class="nav-link text-white/50">{label}</span>
-                </li>
-              ))}
-            </ul>
-          ))
-        }
-      </div>
+    <div class="flex flex-wrap items-end justify-between gap-8 border-b pb-[clamp(3rem,6vw,5rem)]" style="border-color: var(--line);">
+      <h2 class="max-w-[12ch] t-display t-h2" data-reveal="words">{footer.cta}</h2>
+      <a
+        href={whatsappUrl(whatsappNumber, whatsappMessage)}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn--accent"
+        data-reveal
+      >
+        {footer.ctaButton}
+        <Arrow dir="right" />
+      </a>
     </div>
 
-    <p class="pt-5 text-[13px] text-white/40">{footer.copyright}</p>
+    <div class="grid gap-10 py-[clamp(2.5rem,5vw,4rem)] sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">
+      <div class="max-w-xs">
+        <BrandLogo size={44} />
+        <p class="mt-5 text-sm t-muted">{footer.tagline}</p>
+      </div>
+      <ul class="footer__links grid gap-2.5">
+        {
+          nav.links.map((link) => (
+            <li>
+              <a href={`#${link.id}`} class="nav-link">{link.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+      <ul class="footer__links grid content-start gap-2.5 text-sm">
+        <li>
+          <a href={`https://www.instagram.com/${instagram.replace(/^@/, '')}/`} target="_blank" rel="noopener noreferrer">Instagram</a>
+        </li>
+        <li>
+          <a href={whatsappUrl(whatsappNumber, whatsappMessage)} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        </li>
+        <li><a href={`mailto:${email}`}>{email}</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="footer__word t-display" aria-hidden="true" data-reveal>{footer.brand}</p>
+
+  <div class="container-x flex flex-wrap items-center justify-between gap-4 py-6 text-xs t-muted">
+    <p>{footer.copyright}</p>
+    <a href="#inicio" class="nav-link inline-flex items-center gap-2">
+      {footer.backToTop}
+      <span aria-hidden="true">↑</span>
+    </a>
   </div>
 </footer>

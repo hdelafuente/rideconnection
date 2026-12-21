@@ -1,5 +1,8 @@
 ---
-import Placeholder from './Placeholder.astro';
+import Media from './Media.astro';
+import Arrow from './Arrow.astro';
+import { Image } from 'astro:assets';
+import logo from '../assets/images/logo.jpg';
 import type { Content } from '../i18n/utils';
 
 interface Props {
@@ -7,36 +10,74 @@ interface Props {
 }
 
 const { hero } = Astro.props;
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
-<section id="inicio" class="relative min-h-[620px] overflow-hidden bg-surface-darker">
-  <div class="absolute inset-0">
-    <Placeholder
-      width={hero.image.width}
-      height={hero.image.height}
-      alt={hero.image.alt}
-      src={hero.image.src}
-      dark
-      fill
-      class="h-full w-full"
-    />
-  </div>
-  <div
-    class="absolute inset-0"
-    style="background: linear-gradient(90deg, rgba(18,18,20,.85), rgba(18,18,20,.35));"
-  >
-  </div>
+<section id="inicio" class="hero" data-hero aria-label={hero.title}>
+  <div class="hero__stage" data-hero-stage>
+    <div class="hero__panels">
+      {
+        hero.panels.map((panel, i) => (
+          <div class:list={['hero__panel', i === 0 && 'is-current']} style={`--i:${i}`} data-hero-panel>
+            <Media
+              src={panel.image.src}
+              alt={panel.image.alt}
+              position={panel.image.position}
+              sizes="(min-width: 900px) 50vw, 100vw"
+              eager={i === 0}
+            />
+            <div class="hero__panel-text" style={`--d:${0.9 + i * 0.12}s`}>
+              <span class="label">
+                <span class="label__num">({pad(i + 1)})</span>
+              </span>
+              <p class="hero__panel-title t-display">{panel.label}</p>
+              <p class="hero__panel-caption t-narrow">{panel.caption}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
 
-  <div class="container-x relative z-10 flex min-h-[620px] items-center">
-    <div class="max-w-2xl py-20">
-      <p class="eyebrow mb-4">{hero.eyebrow}</p>
-      <h1 class="mb-5 text-5xl uppercase leading-[1.05] text-white md:text-6xl">
-        {hero.title}
-      </h1>
-      <p class="mb-8 max-w-xl text-lg text-white/80">{hero.subtitle}</p>
-      <div class="flex flex-wrap gap-4">
-        <a href="#contacto" class="btn btn-primary">{hero.ctaPrimary}</a>
-        <a href="#bikecamps" class="btn btn-outline">{hero.ctaSecondary}</a>
+    <div class="hero__progress" aria-hidden="true">
+      {hero.panels.map((_, i) => <span class:list={[i === 0 && 'is-current']} />)}
+    </div>
+
+    <div class="hero__center">
+      <div class="hero__mark">
+        <Image src={logo} alt="" width={160} height={160} densities={[2]} class="hero__logo" style="--d:0.55s" loading="eager" />
+        <h1 class="sr-only">{hero.title}</h1>
+        <p class="t-display" aria-hidden="true">
+          {
+            hero.wordmark.map((word, i) => (
+              <span class="hero__word">
+                <span style={`--d:${0.65 + i * 0.12}s`}>{word}</span>
+              </span>
+            ))
+          }
+        </p>
+      </div>
+    </div>
+
+    <div class="hero__bottom container-x">
+      <div class="hero__chips" style="--d:1.05s">
+        {
+          hero.chips.map((chip, i) => (
+            <span class="chip chip--glass">
+              {i === 0 && <span class="chip__dot" />}
+              {chip}
+            </span>
+          ))
+        }
+      </div>
+      <div class="hero__ctas" style="--d:1.15s">
+        <a href="#bikecamps" class="btn btn--glass">
+          {hero.ctaSecondary}
+          <span class="arrow" aria-hidden="true"><span>↓</span></span>
+        </a>
+        <a href="#contacto" class="btn btn--accent">
+          {hero.ctaPrimary}
+          <Arrow dir="right" />
+        </a>
       </div>
     </div>
   </div>
