@@ -1,5 +1,6 @@
 ---
 import Media from './Media.astro';
+import Contours from './Contours.astro';
 import type { Content } from '../i18n/utils';
 
 interface Props {
@@ -9,19 +10,23 @@ interface Props {
 const { gallery } = Astro.props;
 ---
 
-<section class="hscroll theme-dark" data-hscroll aria-label={gallery.words}>
+<section class="hscroll theme-stone" data-hscroll aria-label={gallery.title}>
   <div class="hscroll__sticky">
-    <p class="hscroll__words t-display" aria-hidden="true" data-hscroll-words>
-      {gallery.words}<span class="diamond"></span>{gallery.words}<span class="diamond"></span>{gallery.words}
-    </p>
+    <Contours variant="a" />
+    <div class="container-x hscroll__head">
+      <h2 class="t-head t-h2" data-reveal>{gallery.title}</h2>
+      <p class="max-w-[32ch] t-muted" data-reveal style="--d:1">{gallery.intro}</p>
+    </div>
     <ul class="hscroll__track" data-hscroll-track>
       {
         gallery.items.map((item) => (
           <li class:list={['hscroll__item', item.shape === 'portrait' && 'hscroll__item--portrait']}>
-            <div class="frame">
-              <Media src={item.image.src} alt={item.image.alt} sizes="(min-width: 768px) 32vw, 76vw" widths={[480, 800, 1200]} />
-            </div>
-            <span class="chip">{item.caption}</span>
+            <figure>
+              <div class="frame">
+                <Media src={item.image.src} alt={item.image.alt} sizes="(min-width: 768px) 32vw, 76vw" widths={[480, 800, 1200]} />
+              </div>
+              <figcaption>{item.caption}</figcaption>
+            </figure>
           </li>
         ))
       }

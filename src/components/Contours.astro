@@ -1,0 +1,23 @@
+---
+import contours from '../assets/contours.json';
+
+interface Props {
+  variant?: 'a' | 'b';
+  class?: string;
+  draw?: boolean;
+}
+
+const { variant = 'a', class: className = '', draw = false } = Astro.props;
+const paths = contours[variant];
+---
+
+<svg
+  class:list={['contours', className]}
+  viewBox="0 0 900 700"
+  preserveAspectRatio="xMidYMid slice"
+  aria-hidden="true"
+  focusable="false"
+  data-contours={draw ? '' : undefined}
+>
+  {paths.map((d, i) => <path d={d} pathLength="1" style={`--ci:${i}`} />)}
+</svg>

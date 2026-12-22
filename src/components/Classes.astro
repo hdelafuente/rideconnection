@@ -10,53 +10,75 @@ interface Props {
 }
 
 const { classes, whatsappNumber } = Astro.props;
-const pad = (n: number) => String(n).padStart(2, '0');
+const rows = [
+  { key: 'frequency', label: classes.rowLabels.frequency },
+  { key: 'day', label: classes.rowLabels.day },
+  { key: 'group', label: classes.rowLabels.group },
+] as const;
 ---
 
-<section id="clases" class="section theme-dark">
+<section id="clases" class="section theme-paper">
   <div class="container-x">
-    <SectionHead num="02" label={classes.eyebrow} />
+    <SectionHead label={classes.eyebrow} />
 
     <div class="head-split">
-      <h2 class="t-display t-mega" data-reveal="words">
-        {classes.title}<sup class="count-sup">({pad(classes.items.length)})</sup>
-      </h2>
-      <p class="t-muted t-body-l" data-reveal style="--d:2">
-        {classes.intro}
-      </p>
+      <h2 class="t-head t-display" data-reveal>{classes.title}</h2>
+      <p class="t-muted t-body-l" data-reveal style="--d:2">{classes.intro}</p>
     </div>
 
-    <div class="cards">
+    <div class="compare" role="group" aria-label={classes.compareCaption}>
+      <div class="compare__labels" aria-hidden="true">
+        <div></div>
+        <div></div>
+        {rows.map((row) => (
+          <div class="compare__cell">
+            <span class="compare__cell-label">{row.label}</span>
+          </div>
+        ))}
+        <div class="compare__cell">
+          <span class="compare__cell-label">{classes.rowLabels.price}</span>
+        </div>
+        <div></div>
+      </div>
+
       {
         classes.items.map((item, i) => (
-          <a
-            class="card"
-            href={whatsappUrl(whatsappNumber, `Hola! me gustaría saber más de la clase ${item.whatsappName}`)}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${item.title}, ${item.price}. ${item.cta}`}
-          >
-            <div class="frame frame--bw" data-reveal="clip" style={`--d:${i * 2}`}>
+          <article class="plan" data-reveal style={`--d:${i * 2}`}>
+            <div class="frame frame--zoom">
               <Media
                 src={item.image.src}
                 alt={item.image.alt}
                 position={item.image.position}
-                sizes="(min-width: 768px) 48vw, 100vw"
+                sizes="(min-width: 768px) 40vw, 100vw"
               />
             </div>
-            <div class="card__body" data-reveal style={`--d:${i * 2 + 1}`}>
-              <span class="card__num">({pad(i + 1)})</span>
-              <div class="card__head">
-                <span class="chip">{item.tag}</span>
-                <h3 class="card__title t-display">{item.title}</h3>
-              </div>
-              <span class="card__arrow circle-arrow">
-                <Arrow />
-              </span>
-              <p class="card__desc">{item.description}</p>
-              <p class="card__price t-display">{item.price}</p>
+            <div class="plan__head">
+              <span class="tag">{item.tag}</span>
+              <h3 class="plan__title t-head">{item.title}</h3>
             </div>
-          </a>
+            {rows.map((row) => (
+              <div class="compare__cell">
+                <span class="compare__cell-label">{row.label}</span>
+                <span class="compare__value">{item[row.key]}</span>
+              </div>
+            ))}
+            <div class="compare__cell">
+              <span class="compare__cell-label">{classes.rowLabels.price}</span>
+              <span class="compare__price">{item.price}</span>
+            </div>
+            <div class="plan__cta">
+              <a
+                class="btn btn--primary w-full"
+                href={whatsappUrl(whatsappNumber, `Hola! me gustaría saber más de la clase ${item.whatsappName}`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${item.title}: ${item.cta}`}
+              >
+                {item.cta}
+                <Arrow />
+              </a>
+            </div>
+          </article>
         ))
       }
     </div>

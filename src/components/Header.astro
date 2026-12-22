@@ -1,5 +1,6 @@
 ---
 import BrandLogo from './BrandLogo.astro';
+import Contours from './Contours.astro';
 import Arrow from './Arrow.astro';
 import type { Content } from '../i18n/utils';
 
@@ -8,7 +9,6 @@ interface Props {
 }
 
 const { nav } = Astro.props;
-const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
 <a href="#contenido" class="skip-link sr-only-focusable">{nav.skip}</a>
@@ -17,7 +17,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   <div class="container-x site-header__inner">
     <a href="#inicio" class="site-header__brand" aria-label="Ride Connection, ir al inicio">
       <BrandLogo size={34} />
-      <span>{nav.brand}</span>
+      <span>Ride Connection</span>
     </a>
 
     <nav class="site-header__nav" aria-label="Principal">
@@ -33,9 +33,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
     </nav>
 
     <div class="flex items-center gap-5">
-      <a href="#contacto" class="btn btn--accent site-header__cta">
+      <a href="#contacto" class="btn btn--primary site-header__cta">
         {nav.cta}
-        <Arrow dir="right" />
+        <Arrow />
       </a>
       <button
         type="button"
@@ -52,22 +52,22 @@ const pad = (n: number) => String(n).padStart(2, '0');
 </header>
 
 <div id="menu" class="menu" data-menu aria-hidden="true">
+  <Contours variant="b" />
   <div class="menu__inner">
     <ul class="menu__list">
       {
         nav.links.map((link, i) => (
           <li>
-            <a href={`#${link.id}`} class="menu__link t-display" style={`--i:${i}`} data-menu-item>
-              <span class="label__num t-narrow">({pad(i + 1)})</span>
-              <span>{link.label}</span>
+            <a href={`#${link.id}`} class="menu__link t-head" style={`--i:${i}`}>
+              {link.label}
             </a>
           </li>
         ))
       }
     </ul>
-    <a href="#contacto" class="btn btn--accent justify-self-start" data-menu-item>
+    <a href="#contacto" class="btn btn--primary justify-self-start">
       {nav.cta}
-      <Arrow dir="right" />
+      <Arrow />
     </a>
   </div>
 </div>

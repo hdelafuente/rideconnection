@@ -1,6 +1,7 @@
 ---
 import Media from './Media.astro';
 import SectionHead from './SectionHead.astro';
+import Contours from './Contours.astro';
 import Arrow from './Arrow.astro';
 import { whatsappUrl, type Content } from '../i18n/utils';
 
@@ -10,47 +11,53 @@ interface Props {
 }
 
 const { bikecamps, whatsappNumber } = Astro.props;
-const pad = (n: number) => String(n).padStart(2, '0');
+const fields = ['date', 'place', 'level', 'days'] as const;
 ---
 
-<section id="bikecamps" class="section theme-forest">
+<section id="bikecamps" class="section bikecamps theme-forest">
+  <Contours variant="b" draw />
   <div class="container-x">
-    <SectionHead num="03" label={bikecamps.eyebrow} />
+    <SectionHead label={bikecamps.eyebrow} />
 
-    <h2 class="mb-[clamp(3rem,6vw,5.5rem)] max-w-[14ch] t-display t-h1" data-reveal="words">
-      {bikecamps.title}<sup class="count-sup">({pad(bikecamps.items.length)})</sup>
-    </h2>
+    <h2 class="mb-[clamp(3rem,6vw,5rem)] max-w-[16ch] t-head t-h1" data-reveal>{bikecamps.title}</h2>
 
-    <div class="cards">
+    <div class:list={['routes', bikecamps.items.length === 1 && 'routes--single']}>
       {
         bikecamps.items.map((item, i) => (
           <a
-            class="card card--tall"
+            class="route"
             href={whatsappUrl(whatsappNumber, `Hola! me gustaría saber más del bikecamp ${item.title}`)}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`${item.title}. ${bikecamps.cta}`}
+            data-reveal
+            style={`--d:${i}`}
           >
-            <div class="frame" data-reveal="clip" style={`--d:${i * 2}`}>
+            <div class="frame frame--zoom">
               <Media
                 src={item.image.src}
                 alt={item.image.alt}
                 position={item.image.position}
-                sizes="(min-width: 768px) 48vw, 100vw"
-                data-parallax="0.06"
+                sizes="(min-width: 900px) 55vw, 100vw"
               />
             </div>
-            <div class="card__body" data-reveal style={`--d:${i * 2 + 1}`}>
-              <span class="card__num">({pad(i + 1)})</span>
-              <div class="card__head">
-                <span class="t-narrow text-[0.78rem] opacity-80">{item.meta}</span>
-                <h3 class="card__title t-display">{item.title}</h3>
+            <div class="route__body">
+              <span class="tag justify-self-start">{item.tag}</span>
+              <h3 class="route__title t-head">{item.title}</h3>
+              <p class="t-muted">{item.description}</p>
+              <dl class="route__sheet">
+                {fields.map((key) => (
+                  <div class="route__field">
+                    <dt>{bikecamps.fieldLabels[key]}</dt>
+                    <dd class:list={[!item[key] && 'is-pending']}>{item[key] ?? bikecamps.pending}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div class="route__foot">
+                <span class="btn btn--primary">
+                  {bikecamps.cta}
+                  <Arrow />
+                </span>
               </div>
-              <span class="card__arrow circle-arrow">
-                <Arrow />
-              </span>
-              <p class="card__desc">{item.description}</p>
-              <span class="mt-4 justify-self-start chip">{item.tag}</span>
             </div>
           </a>
         ))

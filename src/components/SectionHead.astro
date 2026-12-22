@@ -1,14 +1,14 @@
 ---
 interface Props {
-  num: string;
   label: string;
   aside?: string;
 }
 
-const { num, label, aside } = Astro.props;
+const { label, aside } = Astro.props;
 ---
 
-<div class="section-head" data-reveal="fade">
-  <span class="label"><span class="label__num">({num})</span>{label}</span>
-  {aside && <span class="section-head__aside">{aside}</span>}
+<div class="waypoint" data-waypoint data-reveal="fade">
+  <span class="waypoint__pin" aria-hidden="true"></span>
+  <span class="waypoint__label">{label}</span>
+  {aside && <span class="waypoint__aside">{aside}</span>}
 </div>

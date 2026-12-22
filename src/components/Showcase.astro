@@ -18,7 +18,7 @@ const { showcase } = Astro.props;
     ))
   }
   <div class="showcase__ui container-x">
-    <span class="chip chip--glass">{showcase.caption}</span>
+    <span class="tag tag--glass">{showcase.caption}</span>
     <div class="showcase__dots" aria-hidden="true">
       {showcase.images.map((_, i) => <span class:list={[i === 0 && 'is-current']} />)}
     </div>

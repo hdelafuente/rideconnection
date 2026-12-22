@@ -1,6 +1,7 @@
 ---
 import Media from './Media.astro';
 import SectionHead from './SectionHead.astro';
+import Contours from './Contours.astro';
 import Arrow from './Arrow.astro';
 import type { Content } from '../i18n/utils';
 
@@ -9,28 +10,32 @@ interface Props {
 }
 
 const { about } = Astro.props;
+const parts = about.manifesto.split('*').map((text, i) => ({ text, hl: i % 2 === 1 }));
 ---
 
-<section id="nosotros" class="section theme-light">
+<section id="nosotros" class="section about theme-stone">
+  <Contours variant="a" draw />
   <div class="container-x">
-    <SectionHead num="01" label={about.eyebrow} aside={about.aside} />
+    <SectionHead label={about.eyebrow} />
 
-    <p class="manifesto t-lead" data-scrub>{about.manifesto}</p>
+    <p class="manifesto t-lead" data-highlight data-reveal>
+      {parts.map((part) => (part.hl ? <span class="hl">{part.text}</span> : part.text))}
+    </p>
 
     <div class="about-grid">
       <div class="about-grid__media">
-        <div class="frame" style="aspect-ratio: 4 / 5;" data-reveal="clip">
+        <div class="frame" style="aspect-ratio: 5 / 6;" data-reveal="rise">
           <Media
             src={about.image.src}
             alt={about.image.alt}
-            sizes="(min-width: 900px) 45vw, 100vw"
-            data-parallax="0.08"
+            sizes="(min-width: 900px) 50vw, 100vw"
+            data-parallax="0.06"
           />
         </div>
       </div>
 
       <div>
-        <h2 class="t-display t-h2" data-reveal="words">{about.title}</h2>
+        <h2 class="t-head t-h1" data-reveal>{about.title}</h2>
         <div class="mt-8 grid max-w-[46ch] gap-4 t-body-l t-muted">
           {about.paragraphs.map((p, i) => <p data-reveal style={`--d:${i + 1}`}>{p}</p>)}
         </div>
@@ -39,21 +44,21 @@ const { about } = Astro.props;
           {
             about.duo.map((item, i) => (
               <figure class="duo__item" data-reveal style={`--d:${i}`}>
-                <div class="frame frame--bw">
-                  <Media src={item.image.src} alt={item.image.alt} sizes="(min-width: 900px) 25vw, 50vw" />
+                <div class="frame frame--zoom">
+                  <Media src={item.image.src} alt={item.image.alt} sizes="(min-width: 900px) 22vw, 50vw" />
                 </div>
-                <figcaption class="duo__meta">
-                  <span class="chip">{item.label}</span>
+                <figcaption>
+                  <span class="tag">{item.label}</span>
                 </figcaption>
               </figure>
             ))
           }
         </div>
 
-        <div class="mt-10 border-t pt-8" style="border-color: var(--line);" data-reveal>
-          <a href="#clases" class="btn btn--ghost">
+        <div class="mt-10" data-reveal>
+          <a href="#clases" class="btn btn--line">
             {about.cta}
-            <Arrow dir="right" />
+            <Arrow />
           </a>
         </div>
       </div>
