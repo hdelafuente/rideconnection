@@ -10,7 +10,6 @@ interface Props {
 }
 
 const { hero } = Astro.props;
-const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
 <section id="inicio" class="hero" data-hero aria-label={hero.title}>
@@ -27,11 +26,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
               eager={i === 0}
             />
             <div class="hero__panel-text" style={`--d:${0.9 + i * 0.12}s`}>
-              <span class="label">
-                <span class="label__num">({pad(i + 1)})</span>
-              </span>
-              <p class="hero__panel-title t-display">{panel.label}</p>
-              <p class="hero__panel-caption t-narrow">{panel.caption}</p>
+              <p class="hero__panel-title t-head">{panel.label}</p>
+              <p class="hero__panel-caption">{panel.caption}</p>
             </div>
           </div>
         ))
@@ -44,9 +40,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
     <div class="hero__center">
       <div class="hero__mark">
-        <Image src={logo} alt="" width={160} height={160} densities={[2]} class="hero__logo" style="--d:0.55s" loading="eager" />
+        <Image src={logo} alt="" width={140} height={140} densities={[2]} class="hero__logo" style="--d:0.55s" loading="eager" />
         <h1 class="sr-only">{hero.title}</h1>
-        <p class="t-display" aria-hidden="true">
+        <p class="t-head" aria-hidden="true">
           {
             hero.wordmark.map((word, i) => (
               <span class="hero__word">
@@ -59,11 +55,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
     </div>
 
     <div class="hero__bottom container-x">
-      <div class="hero__chips" style="--d:1.05s">
+      <div class="hero__tags" style="--d:1.05s">
         {
           hero.chips.map((chip, i) => (
-            <span class="chip chip--glass">
-              {i === 0 && <span class="chip__dot" />}
+            <span class="tag tag--glass">
+              {i === 0 && <span class="tag__dot" />}
               {chip}
             </span>
           ))
@@ -72,11 +68,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <div class="hero__ctas" style="--d:1.15s">
         <a href="#bikecamps" class="btn btn--glass">
           {hero.ctaSecondary}
-          <span class="arrow" aria-hidden="true"><span>↓</span></span>
+          <Arrow dir="down" />
         </a>
-        <a href="#contacto" class="btn btn--accent">
+        <a href="#contacto" class="btn btn--primary">
           {hero.ctaPrimary}
-          <Arrow dir="right" />
+          <Arrow />
         </a>
       </div>
     </div>

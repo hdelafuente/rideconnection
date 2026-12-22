@@ -1,5 +1,6 @@
 ---
 import SectionHead from './SectionHead.astro';
+import Contours from './Contours.astro';
 import Arrow from './Arrow.astro';
 import { whatsappUrl, type Content } from '../i18n/utils';
 
@@ -31,12 +32,13 @@ const hrefFor = (kind: string, value: string) => {
 const external = (kind: string) => kind === 'whatsapp' || kind === 'instagram';
 ---
 
-<section id="contacto" class="section theme-light">
+<section id="contacto" class="section contact theme-stone">
+  <Contours variant="a" draw />
   <div class="container-x">
-    <SectionHead num="05" label={contact.eyebrow} />
+    <SectionHead label={contact.eyebrow} />
 
     <div class="head-split">
-      <h2 class="t-display t-mega" data-reveal="words">{contact.title}</h2>
+      <h2 class="t-head t-display" data-reveal>{contact.title}</h2>
       <p class="t-muted t-body-l" data-reveal style="--d:2">
         {contact.intro}
       </p>
@@ -53,11 +55,9 @@ const external = (kind: string) => kind === 'whatsapp' || kind === 'instagram';
                 target={external(channel.kind) ? '_blank' : undefined}
                 rel={external(channel.kind) ? 'noopener noreferrer' : undefined}
               >
-                <span class="row-link__label label">{channel.label}</span>
+                <span class="row-link__label">{channel.label}</span>
                 <span class="row-link__value">{channel.value}</span>
-                <span class="circle-arrow">
-                  <Arrow />
-                </span>
+                <Arrow />
               </a>
             </li>
           ))
@@ -67,21 +67,21 @@ const external = (kind: string) => kind === 'whatsapp' || kind === 'instagram';
       <form class="form" data-mailto={email} data-subject={contact.form.subject} data-reveal>
         <div class="form__pair grid gap-6">
           <label class="field">
-            <span class="label">{contact.form.name}</span>
+            <span>{contact.form.name}</span>
             <input type="text" name="name" autocomplete="name" required />
           </label>
           <label class="field">
-            <span class="label">{contact.form.email}</span>
+            <span>{contact.form.email}</span>
             <input type="email" name="email" autocomplete="email" required />
           </label>
         </div>
         <label class="field">
-          <span class="label">{contact.form.message}</span>
+          <span>{contact.form.message}</span>
           <textarea name="message" rows="4" required></textarea>
         </label>
-        <button type="submit" class="btn btn--accent justify-self-start">
+        <button type="submit" class="btn btn--primary justify-self-start">
           {contact.form.submit}
-          <Arrow dir="right" />
+          <Arrow />
         </button>
       </form>
     </div>

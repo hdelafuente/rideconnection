@@ -1,4 +1,5 @@
 ---
+import Contours from './Contours.astro';
 import type { Content } from '../i18n/utils';
 
 interface Props {
@@ -6,31 +7,17 @@ interface Props {
 }
 
 const { quote } = Astro.props;
-const items = [...quote.ribbon, ...quote.ribbon];
 ---
 
-<section class="theme-accent">
-  <div class="section container-x">
+<section class="section quote theme-earth">
+  <Contours variant="b" draw />
+  <div class="container-x">
     <figure>
-      <div class="quote__mark" aria-hidden="true" data-reveal>“</div>
-      <blockquote class="quote__text t-display" data-reveal="words">{quote.text}</blockquote>
-      <figcaption class="mt-8" data-reveal style="--d:4">
-        <span class="chip">{quote.author}</span>
+      <div class="quote__rule" aria-hidden="true" data-reveal></div>
+      <blockquote class="quote__text t-head" data-reveal>{quote.text}</blockquote>
+      <figcaption class="mt-8" data-reveal style="--d:3">
+        <span class="tag">{quote.author}</span>
       </figcaption>
     </figure>
-  </div>
-  <div class="ribbon marquee t-display" aria-hidden="true">
-    {
-      [0, 1].map(() => (
-        <ul class="marquee__track">
-          {items.map((word) => (
-            <li class="flex items-center gap-[var(--gap)]">
-              <span>{word}</span>
-              <span class="diamond" />
-            </li>
-          ))}
-        </ul>
-      ))
-    }
   </div>
 </section>

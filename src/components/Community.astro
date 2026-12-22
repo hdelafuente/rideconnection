@@ -13,16 +13,16 @@ interface Props {
 const { community, bikecamps, whatsappNumber } = Astro.props;
 ---
 
-<section id="comunidad" class="section community theme-dark">
+<section id="comunidad" class="section community theme-forest">
   <div class="community__bg" aria-hidden="true">
     <Media src={community.image.src} alt="" sizes="100vw" data-parallax="0.12" />
   </div>
 
   <div class="container-x relative">
-    <SectionHead num="04" label={community.eyebrow} />
+    <SectionHead label={community.eyebrow} />
 
     <div class="head-split">
-      <h2 class="max-w-[10ch] t-display t-h1" data-reveal="words">{community.title}</h2>
+      <h2 class="max-w-[12ch] t-head t-h1" data-reveal>{community.title}</h2>
       <p class="t-muted t-body-l" data-reveal style="--d:2">
         {community.intro}
       </p>
@@ -32,27 +32,27 @@ const { community, bikecamps, whatsappNumber } = Astro.props;
       {
         community.stats.map((stat, i) => (
           <div class="stat" data-reveal style={`--d:${i}`}>
-            <p class="stat__value t-display">
+            <p class="stat__value t-head">
               {stat.prefix && <span class="stat__prefix">{stat.prefix}</span>}<span data-count={stat.value}>{stat.value}</span>{stat.suffix}
             </p>
-            <p class="stat__label t-narrow">{stat.label}</p>
+            <p class="stat__label">{stat.label}</p>
           </div>
         ))
       }
     </div>
 
     <div class="upcoming" data-reveal>
-      <span class="chip">
-        <span class="chip__dot chip__dot--pulse" />
+      <span class="tag">
+        <span class="tag__dot tag__dot--pulse" />
         {community.upcoming.label}
       </span>
       <ul class="upcoming__list">
         {
           bikecamps.items.map((item) => (
             <li>
-              <p class="t-narrow text-[0.78rem]" style="color: var(--c-accent);">{item.meta}</p>
-              <p class="mt-1 t-display text-[clamp(1.1rem,1.8vw,1.6rem)]">{item.title}</p>
-              <p class="mt-1 text-sm t-muted">{item.tag}</p>
+              <p class="text-sm font-semibold" style="color: var(--c-earth-soft);">{item.date}</p>
+              <p class="mt-1 t-head text-[clamp(1.8rem,2.6vw,2.4rem)]">{item.title}</p>
+              <p class="mt-1 text-sm t-muted">{item.level ?? bikecamps.pending} · {item.days ?? bikecamps.pending}</p>
             </li>
           ))
         }
@@ -63,10 +63,10 @@ const { community, bikecamps, whatsappNumber } = Astro.props;
           href={whatsappUrl(whatsappNumber, community.upcoming.message)}
           target="_blank"
           rel="noopener noreferrer"
-          class="btn btn--ghost"
+          class="btn btn--line"
         >
           {community.upcoming.cta}
-          <Arrow dir="right" />
+          <Arrow />
         </a>
       </div>
     </div>

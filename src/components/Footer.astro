@@ -1,5 +1,6 @@
 ---
 import BrandLogo from './BrandLogo.astro';
+import Contours from './Contours.astro';
 import Arrow from './Arrow.astro';
 import { whatsappUrl, type Content } from '../i18n/utils';
 
@@ -16,25 +17,31 @@ const instagram = channels.find((c) => c.kind === 'instagram')?.value ?? '';
 const email = channels.find((c) => c.kind === 'email')?.value ?? '';
 ---
 
-<footer class="theme-dark relative z-[1] overflow-hidden pt-[var(--section-y)]">
+<footer class="footer pt-[var(--section-y)]">
+  <Contours variant="b" draw />
   <div class="container-x">
-    <div class="flex flex-wrap items-end justify-between gap-8 border-b pb-[clamp(3rem,6vw,5rem)]" style="border-color: var(--line);">
-      <h2 class="max-w-[12ch] t-display t-h2" data-reveal="words">{footer.cta}</h2>
+    <div class="waypoint" data-waypoint data-reveal="fade">
+      <span class="waypoint__pin" aria-hidden="true"></span>
+      <span class="waypoint__label">Ride Connection</span>
+    </div>
+
+    <div class="flex flex-wrap items-end justify-between gap-8 pb-[clamp(3rem,6vw,5rem)]">
+      <h2 class="max-w-[12ch] t-head t-h1" data-reveal>{footer.cta}</h2>
       <a
         href={whatsappUrl(whatsappNumber, whatsappMessage)}
         target="_blank"
         rel="noopener noreferrer"
-        class="btn btn--accent"
+        class="btn btn--primary"
         data-reveal
       >
         {footer.ctaButton}
-        <Arrow dir="right" />
+        <Arrow />
       </a>
     </div>
 
-    <div class="grid gap-10 py-[clamp(2.5rem,5vw,4rem)] sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">
+    <div class="grid gap-10 border-t py-[clamp(2.5rem,5vw,4rem)] sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]" style="border-color: var(--line);">
       <div class="max-w-xs">
-        <BrandLogo size={44} />
+        <BrandLogo size={52} />
         <p class="mt-5 text-sm t-muted">{footer.tagline}</p>
       </div>
       <ul class="footer__links grid gap-2.5">
@@ -56,15 +63,13 @@ const email = channels.find((c) => c.kind === 'email')?.value ?? '';
         <li><a href={`mailto:${email}`}>{email}</a></li>
       </ul>
     </div>
-  </div>
 
-  <p class="footer__word t-display" aria-hidden="true" data-reveal>{footer.brand}</p>
-
-  <div class="container-x flex flex-wrap items-center justify-between gap-4 py-6 text-xs t-muted">
-    <p>{footer.copyright}</p>
-    <a href="#inicio" class="nav-link inline-flex items-center gap-2">
-      {footer.backToTop}
-      <span aria-hidden="true">↑</span>
-    </a>
+    <div class="flex flex-wrap items-center justify-between gap-4 border-t py-6 text-xs t-muted" style="border-color: var(--line);">
+      <p>{footer.copyright}</p>
+      <a href="#inicio" class="nav-link inline-flex items-center gap-2">
+        {footer.backToTop}
+        <span aria-hidden="true">↑</span>
+      </a>
+    </div>
   </div>
 </footer>

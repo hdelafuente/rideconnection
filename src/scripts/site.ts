@@ -56,86 +56,107 @@ function runScroll() {
 
 /* Revelados */
 
-function splitWords(el: HTMLElement, wrap: (word: string, index: number) => HTMLElement) {
-  let index = 0;
-  const walk = (node: Node) => {
-    Array.from(node.childNodes).forEach((child) => {
-      if (child.nodeType === Node.TEXT_NODE) {
-        const parts = (child.textContent ?? '').split(/(\s+)/);
-        const frag = document.createDocumentFragment();
-        parts.forEach((part) => {
-          if (!part) return;
-          if (/^\s+$/.test(part)) frag.appendChild(document.createTextNode(part));
-          else frag.appendChild(wrap(part, index++));
-        });
-        child.replaceWith(frag);
-      } else if (child instanceof HTMLElement && !child.matches('sup')) {
-        walk(child);
-      }
-    });
-  };
-  walk(el);
-  return index;
-}
-
-function initReveals() {
-  document.querySelectorAll<HTMLElement>('[data-reveal="words"]').forEach((el) => {
-    splitWords(el, (word, i) => {
-      const outer = document.createElement('span');
-      outer.className = 'w';
-      const inner = document.createElement('span');
-      inner.textContent = word;
-      inner.style.setProperty('--wi', String(i));
-      outer.appendChild(inner);
-      return outer;
-    });
-  });
-
-  const observer = new IntersectionObserver(
+function observeOnce(selector: string, className: string, rootMargin = '0px 0px -12% 0px') {
+  const io = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-in');
-        observer.unobserve(entry.target);
+        entry.target.classList.add(className);
+        io.unobserve(entry.target);
       });
     },
-    { rootMargin: '0px 0px -12% 0px' },
+    { rootMargin },
   );
+  document.querySelectorAll<Element>(selector).forEach((el) => io.observe(el));
+}
 
-  document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
-    if (el.dataset.reveal === 'clip') {
-      const proxy = el.parentElement ?? el;
-      const io = new IntersectionObserver(
-        ([entry]) => {
-          if (!entry.isIntersecting) return;
-          el.classList.add('is-in');
-          io.disconnect();
-        },
-        { rootMargin: '0px 0px -8% 0px' },
-      );
-      io.observe(proxy);
-    } else {
-      observer.observe(el);
+function initReveals() {
+  observeOnce('[data-reveal]', 'is-in');
+  observeOnce('[data-contours]', 'is-in', '0px 0px -20% 0px');
+  observeOnce('[data-highlight]', 'is-on', '0px 0px -25% 0px');
+}
+
+/* Sendero: une los hitos de cada sección y se dibuja con el scroll */
+
+function initTrail() {
+  const rootEl = document.querySelector<HTMLElement>('[data-trail-root]');
+  const svg = rootEl?.querySelector<SVGSVGElement>('[data-trail]');
+  const path = svg?.querySelector<SVGPathElement>('[data-trail-path]');
+  const ghost = svg?.querySelector<SVGPathElement>('[data-trail-ghost]');
+  if (!rootEl || !svg || !path || !ghost) return;
+
+  let length = 0;
+  let lookup: { y: number; l: number }[] = [];
+
+  const build = () => {
+    const box = rootEl.getBoundingClientRect();
+    const pins = Array.from(rootEl.querySelectorAll<HTMLElement>('[data-waypoint] .waypoint__pin'));
+    if (!pins.length) return;
+    const pts = pins.map((pin) => {
+      const r = pin.getBoundingClientRect();
+      return { x: r.left + r.width / 2 - box.left, y: r.top + r.height / 2 - box.top };
+    });
+    const amp = Math.min(22, Math.max(8, pts[0].x * 0.45));
+    pts.unshift({ x: pts[0].x, y: 0 });
+
+    let d = `M${pts[0].x} ${pts[0].y}`;
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1];
+      const b = pts[i];
+      const span = b.y - a.y;
+      const waves = Math.max(1, Math.round(span / 420));
+      for (let w = 0; w < waves; w++) {
+        const y0 = a.y + (span * w) / waves;
+        const y1 = a.y + (span * (w + 1)) / waves;
+        const x1 = a.x + ((b.x - a.x) * (w + 1)) / waves;
+        const dir = (i + w) % 2 === 0 ? 1 : -1;
+        const h = (y1 - y0) / 3;
+        d += ` C${(a.x + dir * amp).toFixed(1)} ${(y0 + h).toFixed(1)} ${(x1 - dir * amp).toFixed(1)} ${(y1 - h).toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+      }
     }
-  });
 
-  document.querySelectorAll<HTMLElement>('[data-scrub]').forEach((el) => {
-    const words: HTMLElement[] = [];
-    splitWords(el, (word) => {
-      const span = document.createElement('span');
-      span.className = 'sw';
-      span.textContent = word;
-      words.push(span);
-      return span;
-    });
-    onScroll(() => {
-      const rect = el.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const progress = clamp((vh * 0.85 - rect.top) / (rect.height + vh * 0.35));
-      const lit = Math.round(progress * words.length);
-      words.forEach((w, i) => w.classList.toggle('is-on', i < lit));
-    });
-  });
+    svg.setAttribute('height', String(rootEl.scrollHeight));
+    svg.setAttribute('viewBox', `0 0 ${box.width} ${rootEl.scrollHeight}`);
+    path.setAttribute('d', d);
+    ghost.setAttribute('d', d);
+    length = path.getTotalLength();
+    path.style.strokeDasharray = `${length}`;
+    lookup = [];
+    const steps = 300;
+    for (let s = 0; s <= steps; s++) {
+      const l = (length * s) / steps;
+      lookup.push({ y: path.getPointAtLength(l).y, l });
+    }
+    update();
+  };
+
+  const update = () => {
+    if (!length) return;
+    if (reduceMotion) {
+      path.style.strokeDashoffset = '0';
+      return;
+    }
+    const top = rootEl.getBoundingClientRect().top;
+    const target = window.innerHeight * 0.7 - top;
+    let drawn = 0;
+    for (const p of lookup) {
+      if (p.y <= target) drawn = p.l;
+      else break;
+    }
+    path.style.strokeDashoffset = `${length - drawn}`;
+  };
+
+  build();
+  onScroll(update);
+  let t = 0;
+  const rebuild = () => {
+    window.clearTimeout(t);
+    t = window.setTimeout(build, 150);
+  };
+  window.addEventListener('resize', rebuild);
+  window.addEventListener('load', rebuild);
+  document.fonts?.ready.then(rebuild);
+  new ResizeObserver(rebuild).observe(rootEl);
 }
 
 /* Header y menú */
@@ -327,7 +348,7 @@ function initShowcase() {
 function initHScroll() {
   const section = document.querySelector<HTMLElement>('[data-hscroll]');
   const track = section?.querySelector<HTMLElement>('[data-hscroll-track]');
-  const words = section?.querySelector<HTMLElement>('[data-hscroll-words]');
+  const words = section?.querySelector<SVGElement>('.contours');
   if (!section || !track) return;
   const desktop = window.matchMedia('(min-width: 768px)');
   let distance = 0;
@@ -354,8 +375,7 @@ function initHScroll() {
     const p = distance ? clamp(-rect.top / distance) : 0;
     track.style.transform = `translate3d(${-p * distance}px,0,0)`;
     if (words) {
-      const extra = Math.max(0, words.scrollWidth - window.innerWidth);
-      words.style.transform = `translate3d(${-p * extra * 0.6}px,0,0)`;
+      words.style.transform = `translate3d(${-p * window.innerWidth * 0.25}px,0,0)`;
     }
   });
 }
@@ -377,6 +397,7 @@ function initForms() {
 
 initSmoothScroll();
 initReveals();
+initTrail();
 initHeader();
 initHero();
 initParallax();

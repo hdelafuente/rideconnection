@@ -64,7 +64,7 @@
       },
       {
         "label": "Bikecamps",
-        "caption": "Chillán · Bike & Dive",
+        "caption": "Chillán · Enero 2027",
         "image": {
           "src": "bikecamp-chillan.jpg",
           "alt": "Grupo de riders junto a las fumarolas del volcán en Chillán",
@@ -85,7 +85,7 @@
   "about": {
     "eyebrow": "Nosotros",
     "aside": "Ride Connection",
-    "manifesto": "Somos una escuela que busca conectar a las personas con la bicicleta, la naturaleza y consigo mismas.",
+    "manifesto": "Somos una escuela que busca conectar a las personas con *la bicicleta*, *la naturaleza* y *consigo mismas*.",
     "title": "Amor por la montaña",
     "paragraphs": [
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.",
@@ -122,11 +122,6 @@
         "position": "50% 70%"
       },
       {
-        "src": "bikecamp-bikedive.jpg",
-        "alt": "Bicicleta frente a un lago, vista panorámica",
-        "position": "50% 60%"
-      },
-      {
         "src": "lodge-roble-viejo.jpg",
         "alt": "Lodge Roble Viejo rodeado de bosque",
         "position": "50% 50%"
@@ -135,15 +130,7 @@
   },
   "quote": {
     "text": "MTB con técnica y desarrollo personal.",
-    "author": "Ride Connection",
-    "ribbon": [
-      "Clases",
-      "Bikecamps",
-      "Técnica",
-      "Naturaleza",
-      "Comunidad",
-      "Chile"
-    ]
+    "author": "Ride Connection"
   },
   "classes": {
     "eyebrow": "Clases",
@@ -153,7 +140,6 @@
       {
         "tag": "Grupal",
         "title": "Clase grupal",
-        "description": "1 vez por semana, los domingos (máx. 5 personas por grupo).",
         "price": "$99.990",
         "cta": "Consultar por WhatsApp",
         "whatsappName": "grupal",
@@ -161,12 +147,14 @@
           "src": "clase-grupal.jpg",
           "alt": "Grupo rodando por un camino de montaña",
           "position": "50% 70%"
-        }
+        },
+        "frequency": "1 vez por semana",
+        "day": "Domingo",
+        "group": "Máx. 5 personas"
       },
       {
         "tag": "1 a 1",
         "title": "Individual",
-        "description": "1 vez por semana, día a coordinar según disponibilidad.",
         "price": "$179.990",
         "cta": "Consultar por WhatsApp",
         "whatsappName": "individual",
@@ -174,9 +162,19 @@
           "src": "clase-individual.jpg",
           "alt": "Dos riders avanzando por un sendero de montaña",
           "position": "50% 50%"
-        }
+        },
+        "frequency": "1 vez por semana",
+        "day": "A coordinar según disponibilidad",
+        "group": "Solo tú y el instructor"
       }
-    ]
+    ],
+    "rowLabels": {
+      "frequency": "Frecuencia",
+      "day": "Día",
+      "group": "Grupo",
+      "price": "Precio"
+    },
+    "compareCaption": "Comparación de las clases grupal e individual"
   },
   "bikecamps": {
     "eyebrow": "Bikecamps",
@@ -184,30 +182,21 @@
     "cta": "Consultar por WhatsApp",
     "items": [
       {
-        "meta": "Chile · Enero 2026",
         "tag": "Enduro + bikepark",
         "title": "Chillán",
-        "description": "1 día de enduro y 3 días de bikepark en el valle Las Trancas, Región de Ñuble.",
+        "description": "Enduro y bikepark en la cordillera de Chillán.",
         "image": {
           "src": "bikecamp-chillan.jpg",
           "alt": "Grupo de riders junto a las fumarolas del volcán en Chillán",
           "position": "50% 50%"
-        }
-      },
-      {
-        "meta": "Bike & Dive · Octubre 2026",
-        "tag": "Buceo + MTB",
-        "title": "Camp de buceo y MTB",
-        "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.",
-        "image": {
-          "src": "bikecamp-bikedive.jpg",
-          "alt": "Bicicleta frente a un lago, vista panorámica",
-          "position": "50% 65%"
-        }
+        },
+        "date": "27 al 31 de enero de 2027",
+        "place": "Valle Las Trancas, Región de Ñuble",
+        "level": "Intermedio y avanzado",
+        "days": "5 días: 2 de enduro y 3 de bikepark"
       }
     ],
     "gallery": {
-      "words": "Bikecamps",
       "items": [
         {
           "caption": "Chillán, Ñuble",
@@ -242,14 +231,6 @@
           "shape": "portrait"
         },
         {
-          "caption": "Bike & Dive",
-          "image": {
-            "src": "bikecamp-bikedive.jpg",
-            "alt": "Bicicleta frente a un lago"
-          },
-          "shape": "portrait"
-        },
-        {
           "caption": "Clases para niños",
           "image": {
             "src": "kids.jpg",
@@ -257,7 +238,16 @@
           },
           "shape": "landscape"
         }
-      ]
+      ],
+      "title": "Momentos en ruta",
+      "intro": "Lo que pasa antes, durante y después de rodar."
+    },
+    "pending": "Por confirmar",
+    "fieldLabels": {
+      "date": "Fecha",
+      "place": "Lugar",
+      "level": "Nivel",
+      "days": "Duración"
     }
   },
   "community": {
